@@ -5,8 +5,8 @@ const BASE = '/api';
 async function fetchJSON<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, options);
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: 'Network error' }));
-    throw new Error(err.error ?? `HTTP ${res.status}`);
+    const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+    throw new Error((err as { error: string }).error ?? `HTTP ${res.status}`);
   }
   return res.json() as Promise<T>;
 }
@@ -28,4 +28,19 @@ export async function getRecommendation(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ scenario, reelIds }),
   });
+}
+
+export async function analyzeUploadedReels(reels: Reel[]): Promise<FinalRecommendation & { uploadedCount?: number }> {
+  return fetchJSON<FinalRecommendation & { uploadedCount?: number }>(`${BASE}/recommend/upload`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reels }),
+  });
+}
+
+export function downloadSampleJSON(): void {
+  const link = document.createElement('a');
+  link.href = `${BASE}/sample-reels`;
+  link.download = 'sample-reels.json';
+  link.click();
 }

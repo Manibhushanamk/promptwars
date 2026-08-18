@@ -1,4 +1,5 @@
 import type { ReelAnalysis, InterestDNA, RecommendationCandidate, FinalRecommendation, Reel } from './schemas.js';
+import { calcEngagementWeight } from './aiProvider.js';
 
 // ── Scoring weights ───────────────────────────────────────────────────────────
 export const SCORING_WEIGHTS = {
@@ -163,6 +164,44 @@ export function buildFinalRecommendation(
       return reel ? `"${reel.title}" → ${a.apparentInterest}` : a.apparentInterest;
     });
 
+  // Extended fields calculation
+  const feedDNA = dna.interestScores;
+
+  const whyNot = candidates
+    .filter(c => c.title !== candidate.title)
+    .slice(0, 3)
+    .map(c => {
+      const hype = c.hypeRisk > 0.6;
+      let reason = 'Less relevant to underlying interest';
+      if (hype) reason = 'High hype risk / Clickbait detected';
+      else if (repetitionPenalty(c.title, reels) > 0.1) reason = 'Too repetitive of past history';
+      else if (difficultyFitScore(c.difficulty, dna.technicalLevel) < 0.5) reason = 'Difficulty mismatch';
+      return { title: c.title, reason, isHype: hype };
+    });
+
+  const keep = reels.filter(r => calcEngagementWeight(r.interaction) > 0.6 && detectHype(r.title, '') < 0.5).map(r => r.category);
+  const downRank = reels.filter(r => detectHype(r.title, '') >= 0.5 || calcEngagementWeight(r.interaction) < 0.3).map(r => r.category);
+  const improvedFeed = {
+    keep: [...new Set(keep)].slice(0, 3),
+    downRank: [...new Set(downRank)].slice(0, 3),
+    discover: [candidate.category, ...dna.secondaryInterests].slice(0, 3)
+  };
+
+  const curiosityMap = [
+    dna.surfaceVsUnderlying.surface[0] || 'Surface Topic',
+    dna.primaryInterest,
+    candidate.category,
+    candidate.title.split(' ')[0]
+  ].filter(Boolean);
+
+  const learningPath = [
+    dna.primaryInterest,
+    dna.secondaryInterests[0] || 'Fundamentals',
+    candidate.category,
+    'Projects',
+    'Advanced ' + candidate.category
+  ];
+
   return {
     currentReel: topReel.title,
     interestDetected: dna.primaryInterest,
@@ -178,6 +217,11 @@ export function buildFinalRecommendation(
     hypeRisk: candidate.hypeRisk,
     noveltyScore: candidate.noveltyScore,
     relevanceScore: candidate.relevanceScore,
+    feedDNA,
+    curiosityMap,
+    whyNot,
+    improvedFeed,
+    learningPath,
     mode,
   };
 }

@@ -1,0 +1,62 @@
+[
+  {
+    "title": "System Design for Beginners",
+    "topic": "HLD",
+    "channel": "TechDummies",
+    "url": "https://youtube.com/example-hld",
+    "type": "Playlist",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "Learn the basics of load balancing, caching, and database scaling."
+  },
+  {
+    "title": "REST APIs Crash Course",
+    "topic": "Backend Development",
+    "channel": "Traversy Media",
+    "url": "https://youtube.com/example-api",
+    "type": "Video",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "Understand HTTP methods, status codes, and JSON."
+  },
+  {
+    "title": "Advanced AWS Architecture",
+    "topic": "Cloud",
+    "channel": "Be A Better Dev",
+    "url": "https://youtube.com/example-aws",
+    "type": "Video",
+    "difficulty": "Advanced",
+    "free": true,
+    "description": "Deep dive into serverless and microservices on AWS."
+  },
+  {
+    "title": "Data Structures & Algorithms in Java",
+    "topic": "DSA",
+    "channel": "William Fiset",
+    "url": "https://youtube.com/example-dsa",
+    "type": "Playlist",
+    "difficulty": "Intermediate",
+    "free": true,
+    "description": "Comprehensive guide to common data structures."
+  },
+  {
+    "title": "Neural Networks from Scratch",
+    "topic": "AI",
+    "channel": "Sentdex",
+    "url": "https://youtube.com/example-ai",
+    "type": "Playlist",
+    "difficulty": "Intermediate",
+    "free": true,
+    "description": "Build a neural network in Python without libraries."
+  },
+  {
+    "title": "Cybersecurity 101",
+    "topic": "Cybersecurity",
+    "channel": "NetworkChuck",
+    "url": "https://youtube.com/example-cyber",
+    "type": "Video",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "Learn the basics of ethical hacking and networking."
+  }
+]

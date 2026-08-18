@@ -1,5 +1,3 @@
-// ── Shared types (mirrors backend schemas) ────────────────────────────────────
-
 export interface Interaction {
   watched: boolean;
   completionRate: number;
@@ -25,10 +23,7 @@ export interface InterestDNA {
   evidence: string[];
   confidence: 'High' | 'Medium' | 'Low';
   technicalLevel: 'Beginner' | 'Intermediate' | 'Advanced';
-  surfaceVsUnderlying: {
-    surface: string[];
-    underlying: string[];
-  };
+  surfaceVsUnderlying: { surface: string[]; underlying: string[] };
 }
 
 export type Category = 'AI' | 'DSA' | 'Java' | 'HLD' | 'Cybersecurity' | 'Cloud' | 'Hardware' | 'Career' | 'Other';
@@ -52,7 +47,13 @@ export interface FinalRecommendation {
   hypeRisk?: number;
   noveltyScore?: number;
   relevanceScore?: number;
+  feedDNA?: Record<string, number>;
+  curiosityMap?: string[];
+  whyNot?: { title: string; reason: string; isHype: boolean }[];
+  improvedFeed?: { keep: string[]; downRank: string[]; discover: string[] };
+  learningPath?: string[];
   mode: Mode;
+  uploadedCount?: number;
 }
 
 export interface HealthResponse {
@@ -60,4 +61,12 @@ export interface HealthResponse {
   mode: string;
   uptime: number;
   reelCount: number;
+}
+
+export interface UploadState {
+  status: 'idle' | 'dragging' | 'parsed' | 'error';
+  reels: Reel[];
+  count: number;
+  preview: string[];
+  error: string | null;
 }

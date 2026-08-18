@@ -91,6 +91,19 @@ export const FinalRecommendationSchema = z.object({
   hypeRisk: z.number().min(0).max(1).optional(),
   noveltyScore: z.number().min(0).max(1).optional(),
   relevanceScore: z.number().min(0).max(1).optional(),
+  feedDNA: z.record(z.string(), z.number()).optional(),
+  curiosityMap: z.array(z.string()).optional(),
+  whyNot: z.array(z.object({
+    title: z.string(),
+    reason: z.string(),
+    isHype: z.boolean()
+  })).optional(),
+  improvedFeed: z.object({
+    keep: z.array(z.string()),
+    downRank: z.array(z.string()),
+    discover: z.array(z.string()),
+  }).optional(),
+  learningPath: z.array(z.string()).optional(),
   mode: z.enum(['live', 'cached', 'demo']).default('live'),
 });
 

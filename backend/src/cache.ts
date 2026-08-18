@@ -89,6 +89,20 @@ export const JAVA_TRAP_FIXTURE: FinalRecommendation = {
   hypeRisk: 0.05,
   noveltyScore: 0.88,
   relevanceScore: 0.91,
+  feedDNA: {
+    'Software Engineering': 0.91,
+    'Backend Development': 0.72,
+    'Developer Tooling': 0.65,
+    'Programming Culture': 0.58,
+    'Java': 0.31,
+  },
+  curiosityMap: ['Java', 'Software Engineering / Technology', 'HLD', 'How'],
+  whyNot: [
+    { title: 'Top 10 AI Tools to get rich', reason: 'High hype risk / Clickbait detected', isHype: true },
+    { title: 'Another Java Meme Compilation', reason: 'Too repetitive of past history', isHype: false },
+  ],
+  improvedFeed: { keep: ['Java', 'Career'], downRank: ['Other'], discover: ['HLD', 'Backend Development'] },
+  learningPath: ['Software Engineering / Technology', 'Backend Development', 'HLD', 'Projects', 'Advanced HLD'],
   mode: 'demo',
 };
 
@@ -135,5 +149,20 @@ export const FULL_DEMO_FIXTURE: FinalRecommendation = {
   hypeRisk: 0.04,
   noveltyScore: 0.85,
   relevanceScore: 0.89,
+  feedDNA: {
+    'Software Engineering': 0.88,
+    'Backend Development': 0.79,
+    'Cloud & DevOps': 0.71,
+    'AI / ML': 0.62,
+    'Hardware': 0.54,
+    'Cybersecurity': 0.42,
+  },
+  curiosityMap: ['Java', 'Software Engineering & Cloud Technology', 'HLD', 'System'],
+  whyNot: [
+    { title: 'Learn Docker in 5 minutes', reason: 'Too repetitive of past history', isHype: false },
+    { title: 'Earn 10k a month with AI', reason: 'High hype risk / Clickbait detected', isHype: true },
+  ],
+  improvedFeed: { keep: ['Cloud', 'AI'], downRank: ['Other'], discover: ['HLD', 'Backend Development'] },
+  learningPath: ['Software Engineering & Cloud Technology', 'Backend Development', 'HLD', 'Projects', 'Advanced HLD'],
   mode: 'demo',
 };
