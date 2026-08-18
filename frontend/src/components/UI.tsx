@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Reel, UploadState } from '../types';
+import { UploadCloud, CheckCircle2, AlertCircle, Sparkles, Clock, FileCode } from 'lucide-react';
 
 // ── Category helpers ──────────────────────────────────────────────────────────
 export const CAT_COLOR: Record<string, string> = {
@@ -27,7 +28,7 @@ export function engWeight(i: Reel['interaction']): number {
 export function ModeBadge({ mode }: { mode: string }) {
   if (mode === 'live') return (
     <span className="badge badge-live">
-      <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-green-400" />LIVE AI
+      <span className="pulse-dot w-1.5 h-1.5 rounded-full bg-emerald-400" />LIVE AI
     </span>
   );
   if (mode === 'cached') return (
@@ -54,15 +55,14 @@ export function QualityRow({ label, value, invert = false }: { label: string; va
   const v = invert ? 1 - value : value;
   const { text, cls } = scoreLabel(v);
   return (
-    <div className="flex items-center justify-between py-2 border-b last:border-0"
-      style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-      <span className="text-sm" style={{ color: 'var(--muted)' }}>{label}</span>
+    <div className="flex items-center justify-between py-2.5 border-b border-white/5 last:border-0">
+      <span className="text-xs font-medium text-gray-400">{label}</span>
       <div className="flex items-center gap-3">
-        <div className="w-24 h-0.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
+        <div className="w-28 h-1.5 bg-gray-800 rounded-full overflow-hidden">
           <div className="h-full rounded-full transition-all duration-700"
             style={{ width: `${Math.round(v * 100)}%`, background: v >= 0.75 ? 'var(--green)' : v >= 0.45 ? 'var(--amber)' : 'var(--red)' }} />
         </div>
-        <span className={`score-chip ${cls}`}>{text}</span>
+        <span className={`score-chip ${cls}`}>{text} ({Math.round(v * 100)}%)</span>
       </div>
     </div>
   );
@@ -83,16 +83,16 @@ export function SignalCard({ reel, index }: { reel: Reel; index: number }) {
         {CAT_EMOJI[reel.category] ?? '📱'}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold leading-snug truncate" style={{ color: 'var(--text)' }}>
+        <p className="text-xs font-bold leading-snug truncate text-white">
           {reel.title}
         </p>
         <div className="flex items-center gap-2 mt-1">
-          <span className="text-xs font-bold" style={{ color }}>{reel.category}</span>
-          <span className="text-xs" style={{ color: 'var(--muted)' }}>{pct}% watched</span>
+          <span className="text-[10px] font-mono font-bold" style={{ color }}>{reel.category}</span>
+          <span className="text-[10px] text-gray-400">{pct}% watched</span>
           {reel.interaction.liked && <span className="text-xs text-rose-400">♥</span>}
           {reel.interaction.saved && <span className="text-xs text-amber-400">↯</span>}
         </div>
-        <div className="mt-1.5 h-0.5 rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
+        <div className="mt-1.5 h-1 rounded-full overflow-hidden bg-gray-800">
           <div className="h-full rounded-full transition-all duration-700"
             style={{ width: `${pct}%`, background: isStrong ? 'var(--accent)' : 'var(--dim)' }} />
         </div>
@@ -123,38 +123,38 @@ export function UploadZone({ state, onFile, onAnalyze, onClear, loading }: Uploa
 
   if (state.status === 'parsed') {
     return (
-      <div className="upload-zone has-file p-6">
-        <div className="flex items-start justify-between gap-4">
+      <div className="upload-zone has-file p-6 border-emerald-500/40 bg-emerald-500/5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span style={{ color: 'var(--green)' }}>✓</span>
-              <span className="text-sm font-bold" style={{ color: 'var(--green)' }}>
-                {state.count} REELS READY
+              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <span className="text-sm font-bold text-emerald-400 uppercase tracking-wide font-mono">
+                {state.count} REELS PARSED & READY
               </span>
               {state.count > 20 && (
-                <span className="text-xs" style={{ color: 'var(--muted)' }}>
-                  (top 20 signals used)
+                <span className="text-xs text-gray-400 font-mono">
+                  (top 20 signals analyzed)
                 </span>
               )}
             </div>
-            <div className="space-y-0.5">
+            <div className="space-y-1 pl-7">
               {state.preview.slice(0, 3).map((t, i) => (
-                <p key={i} className="text-xs truncate max-w-xs" style={{ color: 'var(--muted)' }}>
+                <p key={i} className="text-xs truncate max-w-sm text-gray-300">
                   · {t}
                 </p>
               ))}
               {state.count > 3 && (
-                <p className="text-xs" style={{ color: 'var(--dim)' }}>
-                  + {state.count - 3} more…
+                <p className="text-xs text-gray-500 font-mono">
+                  + {state.count - 3} more signals…
                 </p>
               )}
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <button className="btn-hero py-2.5 px-5 text-xs" onClick={onAnalyze} disabled={loading}>
-              {loading ? <><span className="spinner" />Analyzing…</> : '→ Analyze'}
+          <div className="flex items-center gap-2">
+            <button className="btn-hero py-2.5 px-6 text-xs" onClick={onAnalyze} disabled={loading}>
+              {loading ? <><span className="spinner" />Analyzing…</> : '→ Run Analysis'}
             </button>
-            <button className="btn-outline py-1.5 px-3 text-xs" onClick={onClear}>
+            <button className="btn-outline py-2 px-3 text-xs" onClick={onClear}>
               Clear
             </button>
           </div>
@@ -165,9 +165,10 @@ export function UploadZone({ state, onFile, onAnalyze, onClear, loading }: Uploa
 
   if (state.status === 'error') {
     return (
-      <div className="upload-zone p-6 text-center" style={{ borderColor: 'rgba(244,63,94,0.3)' }}>
-        <p className="text-sm font-semibold mb-1" style={{ color: 'var(--red)' }}>Upload Error</p>
-        <p className="text-xs mb-3" style={{ color: 'var(--muted)' }}>{state.error}</p>
+      <div className="upload-zone p-6 text-center border-rose-500/40 bg-rose-500/5">
+        <AlertCircle className="w-8 h-8 text-rose-400 mx-auto mb-2" />
+        <p className="text-sm font-bold text-rose-400 mb-1">Upload Error</p>
+        <p className="text-xs text-gray-300 mb-4">{state.error}</p>
         <button className="btn-outline text-xs py-1.5 px-4" onClick={onClear}>Try Again</button>
       </div>
     );
@@ -175,7 +176,7 @@ export function UploadZone({ state, onFile, onAnalyze, onClear, loading }: Uploa
 
   return (
     <div
-      className={`upload-zone p-8 text-center ${dragging ? 'drag-over' : ''}`}
+      className={`upload-zone p-10 text-center ${dragging ? 'drag-over' : ''}`}
       onDragOver={e => { e.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
@@ -193,12 +194,14 @@ export function UploadZone({ state, onFile, onAnalyze, onClear, loading }: Uploa
         onChange={e => { const f = e.target.files?.[0]; if (f) onFile(f); }}
         aria-hidden
       />
-      <div className="text-2xl mb-3">📂</div>
-      <p className="text-sm font-semibold mb-1" style={{ color: 'var(--text)' }}>
-        DROP YOUR REEL DATA HERE
+      <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mx-auto mb-4">
+        <UploadCloud className="w-6 h-6" />
+      </div>
+      <p className="text-sm font-bold text-white mb-1">
+        DROP YOUR REEL HISTORY JSON HERE
       </p>
-      <p className="text-xs" style={{ color: 'var(--muted)' }}>
-        or click to choose a <code style={{ color: 'var(--accent-bright)' }}>.json</code> file
+      <p className="text-xs text-gray-400">
+        or click to browse <code className="text-indigo-300 font-mono font-bold">.json</code> data files
       </p>
     </div>
   );
@@ -206,23 +209,27 @@ export function UploadZone({ state, onFile, onAnalyze, onClear, loading }: Uploa
 
 // ── Loading Steps ─────────────────────────────────────────────────────────────
 const STEPS = [
-  'Reading your interactions',
-  'Finding the pattern',
-  'Checking recommendation quality',
-  'Finding your next rabbit hole',
+  'Parsing watch history & completion signals',
+  'Mapping surface keywords to Interest DNA',
+  'Executing Anti-Hype deterministic filters',
+  'Formulating your next curiosity step',
 ];
 
 export function LoadingSteps({ elapsed }: { elapsed: number }) {
-  const step = Math.min(Math.floor(elapsed / 4), 3);
+  const step = Math.min(Math.floor(elapsed / 3), 3);
   return (
-    <div className="py-10 text-center">
-      <div className="inline-flex flex-col items-start gap-3 mx-auto">
-        <p className="label mb-2 self-center">ANALYZING YOUR SIGNALS</p>
+    <div className="py-8 text-center space-y-6">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-bold">
+        <Clock className="w-3.5 h-3.5" />
+        <span>ANALYZING SIGNALS ({elapsed}s)</span>
+      </div>
+
+      <div className="max-w-md mx-auto space-y-3 text-left">
         {STEPS.map((s, i) => (
-          <div key={i} className="step-item">
+          <div key={i} className="step-item p-3 rounded-xl bg-black/40 border border-white/5">
             <span className={`step-dot ${i < step ? 'done' : i === step ? 'active' : ''}`} />
-            <span className="text-sm" style={{ color: i <= step ? 'var(--text)' : 'var(--dim)' }}>
-              {String(i + 1).padStart(2, '0')} {s}
+            <span className={`text-xs font-semibold ${i <= step ? 'text-gray-200' : 'text-gray-600'}`}>
+              0{i + 1} {s}
             </span>
           </div>
         ))}

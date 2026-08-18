@@ -44,3 +44,39 @@ export function downloadSampleJSON(): void {
   link.download = 'sample-reels.json';
   link.click();
 }
+
+/**
+ * YouTube Shorts & Web URL Helper
+ * Parses YouTube Shorts URLs, YouTube video URLs, or text links into valid Reel signal items.
+ */
+export function parseYouTubeShortsLink(inputUrl: string, customTitle?: string, category: string = 'AI'): Reel {
+  let videoId = 'shorts-' + Math.random().toString(36).slice(2, 8);
+  
+  // Extract YouTube Shorts or YouTube video ID if available
+  const shortsMatch = inputUrl.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]+)/i);
+  const watchMatch = inputUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/i);
+  
+  if (shortsMatch && shortsMatch[1]) {
+    videoId = `yt-${shortsMatch[1]}`;
+  } else if (watchMatch && watchMatch[1]) {
+    videoId = `yt-${watchMatch[1]}`;
+  }
+
+  const titleClean = customTitle?.trim() || `YouTube Short [${videoId}]`;
+
+  return {
+    id: videoId,
+    title: titleClean,
+    caption: `Imported from YouTube Shorts: ${inputUrl}`,
+    transcript: `Short form YouTube content analyzed for interest DNA mapping: ${titleClean}`,
+    category: (category as any) || 'AI',
+    tags: ['youtube', 'shorts', category.toLowerCase(), 'short-form'],
+    interaction: {
+      watched: true,
+      completionRate: 0.9,
+      liked: true,
+      saved: false,
+      replayed: 1,
+    },
+  };
+}

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import type { Reel } from './schemas.js';
 import { ReelSchema } from './schemas.js';
 import { z } from 'zod';
+import defaultReelsData from '../../data/reels.json' assert { type: 'json' };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -14,16 +15,20 @@ export class JsonDataStore {
 
   load(): void {
     if (this.loaded) return;
-    const dataPath = resolve(__dirname, '../../data/reels.json');
     try {
+      const dataPath = resolve(__dirname, '../../data/reels.json');
       const raw = readFileSync(dataPath, 'utf-8');
       const parsed = JSON.parse(raw);
       this.reels = z.array(ReelSchema).parse(parsed);
       this.loaded = true;
-      console.log(`[DataStore] Loaded ${this.reels.length} reels from ${dataPath}`);
     } catch (e) {
-      console.error('[DataStore] Failed to load reels:', e);
-      this.reels = [];
+      // Fallback to imported JSON module if fs path differs in serverless lambdas
+      try {
+        this.reels = z.array(ReelSchema).parse(defaultReelsData);
+      } catch (err) {
+        console.error('[DataStore] Failed to load reels:', err);
+        this.reels = [];
+      }
       this.loaded = true;
     }
   }

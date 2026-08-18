@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Wars — Automatic Feed Capture & Interest DNA",
+  "version": "1.0.0",
+  "description": "Automatically captures short-form videos (YouTube Shorts, Instagram Reels, TikTok) you watch and syncs them to Prompt Wars for AI Interest DNA analysis.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://www.tiktok.com/*",
+    "http://localhost:3001/*",
+    "http://localhost:5173/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Prompt Wars Feed Sync",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://www.instagram.com/*",
+        "https://www.tiktok.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

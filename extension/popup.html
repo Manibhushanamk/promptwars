@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prompt Wars Extension</title>
+  <style>
+    :root {
+      --bg: #050038;
+      --card: #121436;
+      --yellow: #ffd02f;
+      --blue: #4262ff;
+      --cyan: #00d2ff;
+      --green: #05ce78;
+      --text: #f8fafc;
+      --muted: #a0a7cc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 350px;
+      padding: 16px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+    }
+    .status-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: rgba(5,206,120,0.15);
+      color: var(--green);
+      border: 1px solid rgba(5,206,120,0.3);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .feed-list {
+      max-height: 160px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .feed-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+      font-weight: 600;
+    }
+    .cat-tag {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(66,98,255,0.2);
+      color: var(--cyan);
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+    .btn-yellow {
+      background: var(--yellow);
+      color: #050038;
+    }
+    .btn-yellow:hover {
+      background: #ffe066;
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-blue:hover {
+      background: #617bff;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <div className="header">
+    <div className="logo">
+      <span>🧬 PROMPT WARS</span>
+    </div>
+    <div className="status-pill" id="status-pill">
+      <span className="dot"></span>
+      <span>SYNC ACTIVE</span>
+    </div>
+  </div>
+
+  <div className="card">
+    <div className="card-title">Captured Feed Signals (<span id="feed-count">0</span>)</div>
+    <div className="feed-list" id="feed-list">
+      <div className="empty-state">
+        Watch YouTube Shorts, Instagram Reels, or TikToks in your browser to auto-capture watch signals.
+      </div>
+    </div>
+  </div>
+
+  <button className="btn btn-yellow" id="btn-sync">
+    🚀 Analyze Watched Feed On Prompt Wars
+  </button>
+
+  <button className="btn btn-blue" id="btn-open-app">
+    🌐 Open Prompt Wars Dashboard
+  </button>
+
+  <script src="popup.js"></script>
+</body>
+</html>

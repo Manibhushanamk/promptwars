@@ -1,62 +1,82 @@
 [
   {
-    "title": "System Design for Beginners",
+    "title": "System Design Course for Beginners",
     "topic": "HLD",
-    "channel": "TechDummies",
-    "url": "https://www.youtube.com/playlist?list=PLkQkbY7JNWm_XQ1F9_Pnbq82Z70wO5h7H",
+    "channel": "ByteByteGo",
+    "url": "https://www.youtube.com/playlist?list=PLMCXHnjXnTnvo6alSjVqi20-g71vq15Qc",
     "type": "Playlist",
     "difficulty": "Beginner",
     "free": true,
-    "description": "Learn the basics of load balancing, caching, and database scaling."
+    "description": "Learn the core fundamentals of load balancing, caching, database sharding, and high availability."
   },
   {
-    "title": "REST APIs Crash Course",
-    "topic": "Backend Development",
-    "channel": "Traversy Media",
-    "url": "https://www.youtube.com/watch?v=pKd0Rpw7O48",
-    "type": "Video",
-    "difficulty": "Beginner",
+    "title": "Backend Engineering & API Design",
+    "topic": "Software Engineering",
+    "channel": "Hussein Nasser",
+    "url": "https://www.youtube.com/playlist?list=PLQnljOFTsecRFD8zZ0Yx28j9B_8t4zJ1x",
+    "type": "Playlist",
+    "difficulty": "Intermediate",
     "free": true,
-    "description": "Understand HTTP methods, status codes, and JSON."
+    "description": "Deep dive into HTTP protocols, connection pooling, non-blocking I/O, and REST vs gRPC API design."
   },
   {
-    "title": "Advanced AWS Architecture",
-    "topic": "Cloud",
-    "channel": "Be A Better Dev",
-    "url": "https://www.youtube.com/playlist?list=PL9nWRykSBSFgl1v0Z_tX8g8Ntzd_y8B1z",
-    "type": "Video",
-    "difficulty": "Advanced",
-    "free": true,
-    "description": "Deep dive into serverless and microservices on AWS."
-  },
-  {
-    "title": "Data Structures & Algorithms in Java",
+    "title": "Data Structures & Algorithms Course",
     "topic": "DSA",
-    "channel": "William Fiset",
-    "url": "https://www.youtube.com/playlist?list=PLDV1Zeh2NRsB6SWUrDFW2RmDotAfPbeHu",
+    "channel": "WilliamFiset",
+    "url": "https://www.youtube.com/playlist?list=PLDV1Zeh2AAA1BIBE8B8x08WihNqnsqT5X",
     "type": "Playlist",
     "difficulty": "Intermediate",
     "free": true,
-    "description": "Comprehensive guide to common data structures."
+    "description": "Comprehensive visual guide to trees, graphs, dynamic programming, and Big-O time complexity."
   },
   {
-    "title": "Neural Networks from Scratch",
+    "title": "Neural Networks & Deep Learning",
     "topic": "AI",
-    "channel": "Sentdex",
-    "url": "https://www.youtube.com/playlist?list=PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3",
+    "channel": "3Blue1Brown",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
     "type": "Playlist",
     "difficulty": "Intermediate",
     "free": true,
-    "description": "Build a neural network in Python without libraries."
+    "description": "Visual introduction to linear algebra, backpropagation, and neural network mathematical foundations."
   },
   {
-    "title": "Cybersecurity 101",
+    "title": "Java Programming & Object-Oriented Design",
+    "topic": "Java",
+    "channel": "Derek Banas",
+    "url": "https://www.youtube.com/playlist?list=PL9F133660C964DB7A",
+    "type": "Playlist",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "Master Java syntax, memory management, garbage collection, and OOP design patterns."
+  },
+  {
+    "title": "DevOps & Cloud Computing Roadmap",
+    "topic": "Cloud",
+    "channel": "freeCodeCamp.org",
+    "url": "https://www.youtube.com/playlist?list=PLdpzxooSMwTR0PkhzM-9bZ0Pbl52qM_5d",
+    "type": "Playlist",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "Hands-on tutorials for Docker containers, Kubernetes orchestration, and AWS cloud deployment."
+  },
+  {
+    "title": "Ethical Hacking & Network Security 101",
     "topic": "Cybersecurity",
     "channel": "NetworkChuck",
-    "url": "https://www.youtube.com/watch?v=3Kq1MIfIQCE",
-    "type": "Video",
+    "url": "https://www.youtube.com/playlist?list=PLG49S3nxzAnkL2ubL385efs04eedMJUf8",
+    "type": "Playlist",
     "difficulty": "Beginner",
     "free": true,
-    "description": "Learn the basics of ethical hacking and networking."
+    "description": "Understand network protocols, Wireshark packet analysis, firewall configuration, and password hashing."
+  },
+  {
+    "title": "Computer Architecture & Hardware Principles",
+    "topic": "Hardware",
+    "channel": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo",
+    "type": "Playlist",
+    "difficulty": "Beginner",
+    "free": true,
+    "description": "How CPUs, GPUs, RAM, and registers execute instructions at the silicon level."
   }
 ]

@@ -1,0 +1,6 @@
+{
+  "name": "prompt-wars",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "framework": "vite"
+}

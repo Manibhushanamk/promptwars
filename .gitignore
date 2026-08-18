@@ -13,3 +13,4 @@ frontend/dist/
 backend/dist/
 playwright-report/
 test-results/
+.vercel
