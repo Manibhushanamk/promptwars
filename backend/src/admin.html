@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Prompt Wars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712; --card: #0f172a; --border: rgba(58,95,248,0.2);
+      --text: #f8fafc; --muted: #64748b; --brand: #3a5ff8;
+      --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.875rem; margin-bottom: 2rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem; margin-bottom: 1rem;
+    }
+    .card h2 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .row:last-child { border-bottom: none; }
+    .label { font-size: 0.875rem; color: var(--muted); }
+    .value { font-size: 0.875rem; font-family: 'JetBrains Mono', monospace; }
+    .badge { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .healthy { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .degraded { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+    .unavailable { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+    .not-configured { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+    input {
+      background: rgba(30,41,59,0.8); border: 1px solid var(--border);
+      color: var(--text); padding: 0.75rem 1rem; border-radius: 0.5rem;
+      font-size: 0.875rem; width: 100%; margin-bottom: 0.75rem; outline: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    input:focus { border-color: var(--brand); }
+    button {
+      background: linear-gradient(135deg, #3a5ff8, #2040ed);
+      color: white; border: none; padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem; font-weight: 600; font-size: 0.875rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    button:hover { opacity: 0.9; transform: translateY(-1px); }
+    .error { color: var(--rose); font-size: 0.875rem; margin-top: 0.5rem; }
+    .warning {
+      background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3);
+      border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.75rem;
+      color: #fbbf24; margin-bottom: 1rem;
+    }
+    #auth-section { margin-bottom: 2rem; }
+    #health-section { display: none; }
+    nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.875rem; }
+    .back-link:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <a href="/" class="back-link">← Back to Dashboard</a>
+    <span style="font-size: 0.75rem; color: var(--muted)">Admin Panel</span>
+  </nav>
+
+  <h1>🔧 Admin Panel</h1>
+  <p class="subtitle">Prompt Wars — System Diagnostics</p>
+
+  <div class="warning">
+    ⚠️ This page does not display API keys, credentials, or secrets. Passwords are verified server-side.
+  </div>
+
+  <div id="auth-section" class="card">
+    <h2>Authentication</h2>
+    <input type="password" id="password-input" placeholder="Enter admin password..." />
+    <button onclick="authenticate()" id="auth-btn">Access Admin Panel</button>
+    <div class="error" id="auth-error"></div>
+  </div>
+
+  <div id="health-section">
+    <div class="card">
+      <h2>AI Provider</h2>
+      <div class="row"><span class="label">Provider</span><span class="value" id="ai-provider">—</span></div>
+      <div class="row"><span class="label">Model</span><span class="value" id="ai-model">—</span></div>
+      <div class="row"><span class="label">Health</span><span id="ai-health">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Infrastructure</h2>
+      <div class="row"><span class="label">Data Source</span><span class="value" id="data-source">—</span></div>
+      <div class="row"><span class="label">Backend Health</span><span id="backend-health">—</span></div>
+      <div class="row"><span class="label">MongoDB Status</span><span id="mongo-status">—</span></div>
+      <div class="row"><span class="label">Cache Size</span><span class="value" id="cache-size">—</span></div>
+      <div class="row"><span class="label">Cache TTL</span><span class="value" id="cache-ttl">—</span></div>
+      <div class="row"><span class="label">Uptime</span><span class="value" id="uptime">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Scoring Weights (Read-only)</h2>
+      <div class="row"><span class="label">Relevance Weight</span><span class="value" id="w-relevance">—</span></div>
+      <div class="row"><span class="label">Novelty Weight</span><span class="value" id="w-novelty">—</span></div>
+      <div class="row"><span class="label">Hype Penalty</span><span class="value" id="w-hype">—</span></div>
+      <div class="row"><span class="label">Difficulty Fit</span><span class="value" id="w-difficulty">—</span></div>
+    </div>
+
+    <button onclick="refreshHealth()" style="background: rgba(30,41,59,0.8); border: 1px solid rgba(71,85,105,0.4);">
+      🔄 Refresh
+    </button>
+  </div>
+</div>
+
+<script>
+  let authToken = '';
+
+  async function authenticate() {
+    const pwd = document.getElementById('password-input').value;
+    const errEl = document.getElementById('auth-error');
+    errEl.textContent = '';
+
+    if (!pwd) { errEl.textContent = 'Enter password.'; return; }
+
+    try {
+      const res = await fetch('/api/admin/health', {
+        headers: { 'Authorization': 'Bearer ' + pwd }
+      });
+
+      if (res.status === 401) {
+        errEl.textContent = 'Invalid password.';
+        return;
+      }
+      if (!res.ok) {
+        errEl.textContent = 'Server error: ' + res.status;
+        return;
+      }
+
+      authToken = pwd;
+      const data = await res.json();
+      renderHealth(data);
+      document.getElementById('auth-section').style.display = 'none';
+      document.getElementById('health-section').style.display = 'block';
+    } catch (e) {
+      errEl.textContent = 'Cannot reach backend: ' + e.message;
+    }
+  }
+
+  async function refreshHealth() {
+    if (!authToken) return;
+    try {
+      const res = await fetch('/api/admin/health', {
+        headers: { 'Authorization': 'Bearer ' + authToken }
+      });
+      const data = await res.json();
+      renderHealth(data);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function badge(status) {
+    const cls = status === 'healthy' ? 'healthy' : status === 'degraded' ? 'degraded' : status === 'not-configured' ? 'not-configured' : 'unavailable';
+    return `<span class="badge ${cls}">${status}</span>`;
+  }
+
+  function renderHealth(data) {
+    document.getElementById('ai-provider').textContent = data.aiProvider || 'none';
+    document.getElementById('ai-model').textContent = data.aiModel || 'none';
+    document.getElementById('ai-health').innerHTML = badge(data.aiHealth);
+    document.getElementById('data-source').textContent = data.dataSource;
+    document.getElementById('backend-health').innerHTML = badge(data.backendHealth);
+    document.getElementById('mongo-status').innerHTML = badge(data.mongodbStatus);
+    document.getElementById('cache-size').textContent = data.cacheStatus.size + ' entries';
+    document.getElementById('cache-ttl').textContent = data.cacheStatus.ttlSeconds + 's';
+    document.getElementById('uptime').textContent = data.uptime + 's';
+    document.getElementById('w-relevance').textContent = data.weights.relevance;
+    document.getElementById('w-novelty').textContent = data.weights.novelty;
+    document.getElementById('w-hype').textContent = data.weights.hypePenalty;
+    document.getElementById('w-difficulty').textContent = data.weights.difficultyFit;
+  }
+
+  // Allow Enter key in password field
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('password-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') authenticate();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "r001",
+    "title": "POV: Your Java code finally compiles",
+    "caption": "That feeling when the red underlines disappear 😭 #java #programmer #coding #developerlife #meme",
+    "transcript": "When your Java code finally compiles after 3 hours of debugging. The entire screen turns green. Pure dopamine hit. Java developers know this feeling.",
+    "category": "Java",
+    "tags": ["java", "programmer", "meme", "coding", "compile"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.95,
+      "liked": true,
+      "saved": false,
+      "replayed": 2
+    }
+  },
+  {
+    "id": "r002",
+    "title": "Day in the life of a software engineer at FAANG",
+    "caption": "9 to 5? More like 9 to 9 lol. But the perks are real. #softwareengineer #techlife #faang #swe #career",
+    "transcript": "Morning standup at 10, then deep work sessions. Lunch at the office cafeteria - free food is real. Code review at 3. Team syncs. Evening gym. The SWE lifestyle is something else.",
+    "category": "Career",
+    "tags": ["software engineer", "faang", "tech lifestyle", "career", "developer"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.88,
+      "liked": true,
+      "saved": true,
+      "replayed": 1
+    }
+  },
+  {
+    "id": "r003",
+    "title": "Coding interview be like... (we've all been there)",
+    "caption": "Interviewer: reverse a linked list. Me: I've been writing React for 5 years. #codinginterview #leetcode #programmer #techhumor",
+    "transcript": "Interviewer asks you to implement a binary search tree. You've been building web apps for years. The panic is real. Leetcode grind is the only way. #faang #interview",
+    "category": "Career",
+    "tags": ["coding interview", "leetcode", "programmer", "software engineer", "humor"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.92,
+      "liked": true,
+      "saved": false,
+      "replayed": 3
+    }
+  },
+  {
+    "id": "r004",
+    "title": "Why your REST API breaks under load (explained in 60s)",
+    "caption": "N+1 queries, no connection pooling, blocking I/O - your API is a ticking time bomb 💣 #backend #api #webdev #systemdesign",
+    "transcript": "Three reasons your API fails under traffic. First, N+1 database queries - you query the DB once per item. Second, no connection pooling - each request opens a new DB connection. Third, synchronous blocking IO. Here's how to fix all three.",
+    "category": "HLD",
+    "tags": ["api", "backend", "rest", "performance", "system design", "database"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.97,
+      "liked": true,
+      "saved": true,
+      "replayed": 2
+    }
+  },
+  {
+    "id": "r005",
+    "title": "Docker explained in 60 seconds (finally makes sense)",
+    "caption": "Containers vs VMs. Why every dev needs Docker. #docker #devops #containers #programming #backend",
+    "transcript": "Docker solves the 'works on my machine' problem. A container packages your app and its dependencies. Unlike VMs, containers share the host OS kernel so they're lightweight. Ship the same environment everywhere.",
+    "category": "Cloud",
+    "tags": ["docker", "containers", "devops", "backend", "deployment"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.91,
+      "liked": false,
+      "saved": true,
+      "replayed": 1
+    }
+  },
+  {
+    "id": "r006",
+    "title": "Machine Learning is just math (no PhD required)",
+    "caption": "Linear regression to neural networks. It's all just calculus and statistics. #machinelearning #ai #datascience #python",
+    "transcript": "Machine learning stripped down. Linear regression: fit a line to data. Gradient descent: slide down the error surface. Neural network: stack of linear regressions with activation functions. That's it. No magic.",
+    "category": "AI",
+    "tags": ["machine learning", "neural networks", "python", "data science", "math"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.84,
+      "liked": true,
+      "saved": true,
+      "replayed": 0
+    }
+  },
+  {
+    "id": "r007",
+    "title": "10 AI tools that will get you hired in 30 days",
+    "caption": "These AI tools are INSANE. Guaranteed 6-figure tech job. No experience needed! #aitools #techjobs #getrichquick #career",
+    "transcript": "Tool number one, ChatGPT for writing your resume. Tool two, AI interview coach. Tool three, AI portfolio generator. These tools will 10x your productivity. Land your dream job guaranteed. Click the link in bio.",
+    "category": "Career",
+    "tags": ["ai tools", "career", "hype", "clickbait", "shortcuts"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.45,
+      "liked": false,
+      "saved": false,
+      "replayed": 0
+    }
+  },
+  {
+    "id": "r008",
+    "title": "MacBook vs ThinkPad for developers - real world test",
+    "caption": "I switched from MacBook Pro to ThinkPad X1 Carbon for 6 months. Here's what happened. #laptop #developer #macbook #thinkpad #hardware",
+    "transcript": "Battery life, build quality, keyboard, display, performance for compile times. I tested both for software development. MacBook wins on battery and display. ThinkPad wins on repairability and Linux compatibility. Both run Docker fine.",
+    "category": "Hardware",
+    "tags": ["laptop", "macbook", "thinkpad", "developer hardware", "comparison"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.79,
+      "liked": true,
+      "saved": false,
+      "replayed": 1
+    }
+  },
+  {
+    "id": "r009",
+    "title": "How GPUs actually work (they're not just for gaming)",
+    "caption": "Parallel processing, CUDA cores, why your neural network needs a GPU. #gpu #hardware #cuda #machinelearning #nvidia",
+    "transcript": "A CPU has 8-16 powerful cores. A GPU has thousands of smaller cores. For matrix multiplication - which neural networks are built on - parallelism wins. That's why training on GPU is 100x faster than CPU. CUDA lets you write programs that run on the GPU.",
+    "category": "Hardware",
+    "tags": ["gpu", "cuda", "parallel computing", "hardware", "machine learning", "nvidia"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.88,
+      "liked": true,
+      "saved": true,
+      "replayed": 2
+    }
+  },
+  {
+    "id": "r010",
+    "title": "How hackers steal your passwords (and how to stop them)",
+    "caption": "Phishing, credential stuffing, MitM attacks. Your password is probably already leaked. #cybersecurity #hacking #infosec #passwords",
+    "transcript": "Three most common attack vectors. Phishing: fake login pages. Credential stuffing: reusing leaked passwords. Man in the middle: intercepting unencrypted traffic. Defense: use a password manager, enable 2FA, always check HTTPS.",
+    "category": "Cybersecurity",
+    "tags": ["cybersecurity", "hacking", "infosec", "passwords", "security"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.86,
+      "liked": false,
+      "saved": false,
+      "replayed": 0
+    }
+  },
+  {
+    "id": "r011",
+    "title": "AWS vs GCP vs Azure - which cloud should you learn?",
+    "caption": "I've used all three. Here's my honest take for beginners in 2024. #aws #gcp #azure #cloud #cloudcomputing",
+    "transcript": "AWS has the most services and market share. GCP has the best data and ML tools. Azure dominates enterprise. For a beginner? Start with AWS. The job market rewards AWS certifications most. But the concepts transfer across all three.",
+    "category": "Cloud",
+    "tags": ["aws", "gcp", "azure", "cloud computing", "infrastructure", "devops"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.72,
+      "liked": false,
+      "saved": false,
+      "replayed": 0
+    }
+  },
+  {
+    "id": "r012",
+    "title": "This cat did NOT want to share the couch 😂",
+    "caption": "Roommate problems. #cat #funny #comedy #pets #viral #relatable",
+    "transcript": "Cat slowly pushes a dog off the couch. The dog looks confused. Cat wins. Classic cat behavior. The internet loves this stuff.",
+    "category": "Other",
+    "tags": ["cat", "funny", "comedy", "pets", "entertainment"],
+    "interaction": {
+      "watched": true,
+      "completionRate": 0.98,
+      "liked": true,
+      "saved": false,
+      "replayed": 4
+    }
+  }
+]

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+coverage/
+logs/
+*.log
+cache/
+.cache/
+*.tsbuildinfo
+frontend/dist/
+backend/dist/
+playwright-report/
+test-results/
