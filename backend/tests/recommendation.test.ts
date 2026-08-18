@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { scoreCandidate, computeConfidence, detectHype } from '../src/scorer.js';
 import { JAVA_TRAP_FIXTURE } from '../src/cache.js';
+import { sanitizeString, sanitizeReelInput } from '../src/security.js';
 import type { ReelAnalysis, RecommendationCandidate, Reel } from '../src/schemas.js';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -210,5 +211,28 @@ describe('TEST I — Hype Scoring', () => {
     const technicalScore = scoreCandidate(technicalCandidate, 'Beginner', history, technicalCandidate.hypeRisk);
 
     expect(technicalScore).toBeGreaterThan(hypeScore);
+  });
+});
+
+// ── TEST J: Security & Input Sanitization ─────────────────────────────────────
+describe('TEST J — Security & Sanitization', () => {
+  it('should strip script tags and HTML elements from input strings', () => {
+    const malicious = '<script>alert("xss")</script>Java Tutorial';
+    const clean = sanitizeString(malicious);
+    expect(clean).not.toContain('<script>');
+    expect(clean).toContain('Java Tutorial');
+  });
+
+  it('should recursively sanitize reel objects', () => {
+    const dirtyReel = {
+      id: 'r999',
+      title: '<b>Dangerous Title</b> <script>steal()</script>',
+      caption: '<img src=x onerror=alert(1)>',
+      tags: ['<script>bad()</script>', 'clean-tag']
+    };
+    const sanitized = sanitizeReelInput(dirtyReel);
+    expect(sanitized.title).not.toContain('<script>');
+    expect(sanitized.title).toContain('Dangerous Title');
+    expect(sanitized.tags[0]).not.toContain('<script>');
   });
 });

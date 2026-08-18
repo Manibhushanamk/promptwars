@@ -14,12 +14,17 @@ import { dataStore, getScenarioReels } from './dataStore.js';
 import { buildFinalRecommendation } from './scorer.js';
 import { cache, JAVA_TRAP_FIXTURE, FULL_DEMO_FIXTURE } from './cache.js';
 import { RecommendRequestSchema, ReelSchema } from './schemas.js';
+import { applySecurityHeaders, applyRateLimiter, sanitizeReelInput } from './security.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = Fastify({ logger: { level: 'warn' } }); // quieter logs
 const PORT = Number(process.env.PORT ?? 3001);
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? 'promptwars2024';
 const MAX_UPLOAD_REELS = 20;
+
+// ── Security Hooks & Headers ──────────────────────────────────────────────────
+app.addHook('onRequest', applySecurityHeaders);
+app.addHook('onRequest', applyRateLimiter);
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
 await app.register(cors, {
@@ -84,7 +89,8 @@ const UploadedReelSchema = z.object({
 
 function normalizeReels(raw: unknown[]) {
   return raw.slice(0, MAX_UPLOAD_REELS).map((r, i) => {
-    const parsed = UploadedReelSchema.safeParse(r);
+    const sanitized = sanitizeReelInput(r as Record<string, any>);
+    const parsed = UploadedReelSchema.safeParse(sanitized);
     if (!parsed.success) return null;
     const d = parsed.data;
     // Ensure unique id
