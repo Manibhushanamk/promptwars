@@ -215,3 +215,84 @@ export function FeedbackSection() {
     </section>
   );
 }
+
+export function RoleSelectorSection() {
+  const [role, setRole] = useState<string>('Software Engineer');
+  const roles = ['Software Engineer', 'AI Engineer', 'Data Scientist', 'Cybersecurity Engineer', 'Cloud Engineer', 'Frontend Engineer', 'Backend Engineer', 'DevOps Engineer'];
+
+  return (
+    <section className="section-sm border-t border-gray-800">
+      <div className="page-width max-w-3xl mx-auto text-center">
+        <p className="label-muted mb-6">YOUR TARGET ROLE</p>
+        <div className="flex flex-wrap justify-center gap-2 mb-8">
+          {roles.map(r => (
+            <button key={r} onClick={() => setRole(r)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${role === r ? 'border-indigo-500 bg-indigo-500/20 text-indigo-300' : 'border-gray-800 text-gray-400 hover:border-gray-600'}`}>
+              {r}
+            </button>
+          ))}
+        </div>
+        
+        <div className="card p-6 bg-gray-900/50 border-indigo-500/20 text-left">
+          <h3 className="text-sm font-bold text-indigo-400 mb-4 tracking-wide uppercase">To get a better feed for {role}:</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+              <p className="text-xs font-bold text-green-400 mb-2">FOLLOW TOPICS</p>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                {role.includes('Frontend') ? 'React, CSS, Accessibility, UX Design, WebPerf' : 
+                 role.includes('Data') ? 'Python, SQL, Pandas, Machine Learning, Stats' : 
+                 role.includes('Cloud') ? 'AWS, Kubernetes, Terraform, Networking, Serverless' : 
+                 'Backend, APIs, Databases, System Design, Cloud, DSA'}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-bold text-red-400 mb-2">DOWN-RANK</p>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Generic motivational content, job-guarantee hype, repetitive memes, "Day in the life"
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-bold text-indigo-400 mb-2">DISCOVER</p>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Engineering blogs, system design case studies, open-source projects, developer tooling
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TrainFeedSection({ rec }: { rec: FinalRecommendation }) {
+  return (
+    <section className="section-sm border-t border-gray-800">
+      <div className="page-width max-w-3xl mx-auto">
+        <p className="label-muted mb-8 text-center">HOW TO TRAIN YOUR FEED</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-4">
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">01</span><p className="text-sm text-gray-300">Watch relevant technology content longer.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">02</span><p className="text-sm text-gray-300">Like useful technical content.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">03</span><p className="text-sm text-gray-300">Save high-value tutorials.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">04</span><p className="text-sm text-gray-300">Use "Not interested" on repetitive/hype content.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">05</span><p className="text-sm text-gray-300">Follow creators/channels that consistently post useful content.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">06</span><p className="text-sm text-gray-300">Search for adjacent topics instead of repeating the same keyword.</p></div>
+            <div className="flex gap-4 items-start"><span className="text-indigo-500 font-mono text-sm mt-0.5">07</span><p className="text-sm text-gray-300">Repeat the behavior consistently.</p></div>
+          </div>
+          <div className="card p-6 bg-[#0a0a0f] border-gray-800">
+            <p className="text-xs font-bold text-gray-500 mb-4 tracking-widest">YOUR RECOMMENDED FEED DIRECTION</p>
+            <div className="space-y-3">
+              {rec.learningPath?.slice(0, 5).map((step, i) => (
+                <div key={i} className="flex items-center gap-3">
+                  {i > 0 && <span className="text-indigo-500">→</span>}
+                  <span className={`text-sm ${i === 0 ? 'text-gray-500' : 'text-gray-300 font-semibold'}`}>{step}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-500 mt-6 italic">This is what you should actively search for and engage with.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

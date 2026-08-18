@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import type { Reel, FinalRecommendation, Scenario, UploadState } from './types';
 import { getHealth, getReels, getRecommendation, analyzeUploadedReels, downloadSampleJSON } from './api';
 import { ModeBadge, SignalCard, UploadZone, LoadingSteps, QualityRow, CAT_COLOR, CAT_EMOJI } from './components/UI';
-import { FeedDNASection, CuriosityMapSection, ImproveFeedSection, WhyNotSection, LearningSection, LearningPathSection, FeedbackSection } from './components/ExtendedUI';
+import { FeedDNASection, CuriosityMapSection, ImproveFeedSection, WhyNotSection, LearningSection, LearningPathSection, FeedbackSection, RoleSelectorSection, TrainFeedSection } from './components/ExtendedUI';
 
 // ── Scenario presets ──────────────────────────────────────────────────────────
 const SCENARIOS: { id: Scenario; label: string; desc: string }[] = [
@@ -369,6 +369,12 @@ export default function App() {
 
           {/* IMPROVE MY FEED */}
           <ImproveFeedSection rec={rec} />
+
+          {/* ROLE SELECTOR */}
+          <RoleSelectorSection />
+
+          {/* HOW TO TRAIN YOUR FEED */}
+          <TrainFeedSection rec={rec} />
 
           <div className="glow-line" />
 
