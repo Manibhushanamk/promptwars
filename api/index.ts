@@ -38,6 +38,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
+  // GET /api/interests
+  if (url.includes('/api/interests')) {
+    return res.status(200).json({
+      categories: ['AI', 'DSA', 'Java', 'HLD', 'Cybersecurity', 'Cloud', 'Hardware', 'Career', 'Other'],
+    });
+  }
+
+  // GET /api/docs — OpenAPI 3.0 Specification
+  if (url.includes('/api/docs')) {
+    return res.status(200).json({
+      openapi: '3.0.0',
+      info: {
+        title: 'Prompt Wars API — Interest DNA & Recommendation Engine',
+        version: '1.0.0',
+        description: 'AI-powered reel recommendation engine that extracts underlying interest DNA from short-form video watch history.',
+      },
+      paths: {
+        '/api/health': { get: { summary: 'System Health & AI Mode' } },
+        '/api/reels': { get: { summary: 'List all candidate reels' } },
+        '/api/recommend': { post: { summary: 'Analyze reel history and generate recommendation' } },
+        '/api/recommend/upload': { post: { summary: 'Analyze custom uploaded/captured reel dataset' } },
+        '/api/interests': { get: { summary: 'List technical topic categories' } }
+      }
+    });
+  }
+
   // GET /api/reels
   if (url.includes('/api/reels')) {
     return res.status(200).json({
